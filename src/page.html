@@ -1,0 +1,448 @@
+<title>Java Ustalık Planı — Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=B612+Mono:wght@400;700&family=B612:wght@400;700&family=Allura&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue1:#18336B; --blue2:#2A58A6; --line:#E7F0F9; --dim:rgba(231,240,249,.78); --faint:rgba(231,240,249,.16);
+  --ink:#0D1116; --cloth:#0b0f16; --done:#9fe3b4; --prog:#ffd479;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#141b28,#0b0f16);color:var(--line);font-family:'B612',system-ui,sans-serif;padding:28px 16px 80px;min-height:100vh}
+.sheet{max-width:1100px;margin:0 auto;position:relative;border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);
+  background:
+   linear-gradient(var(--faint) 1px,transparent 1px) 0 0/100px 100px,
+   linear-gradient(90deg,var(--faint) 1px,transparent 1px) 0 0/100px 100px,
+   linear-gradient(rgba(231,240,249,.06) 1px,transparent 1px) 0 0/20px 20px,
+   linear-gradient(90deg,rgba(231,240,249,.06) 1px,transparent 1px) 0 0/20px 20px,
+   linear-gradient(160deg,var(--blue2),var(--blue1) 60%,#122a5a);
+  padding:34px 34px 40px;border:2px solid rgba(231,240,249,.5);outline:1px solid rgba(231,240,249,.25);outline-offset:-12px}
+.hand{font-family:'Architects Daughter',cursive}
+.mono{font-family:'B612 Mono',ui-monospace,monospace}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:.04em}
+
+/* ---------- header ---------- */
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:stretch;position:relative}
+@media(max-width:860px){.top{grid-template-columns:1fr}}
+.fig{border:1px dashed var(--dim);padding:14px;position:relative;min-height:230px;display:flex;align-items:center;justify-content:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig .cap{position:absolute;right:12px;bottom:8px;font-size:22px}
+.fig .cap small{display:block;font-size:11px;text-align:right;letter-spacing:.2em;border-top:1px solid var(--line);margin-top:-2px}
+.tb{border:2px solid var(--line);background:rgba(13,17,22,.28);font-size:12px}
+.tb .row{display:grid;border-bottom:1px solid var(--line)}
+.tb .row:last-child{border-bottom:0}
+.tb .c{padding:6px 10px;border-right:1px solid var(--line);min-width:0}
+.tb .c:last-child{border-right:0}
+.tb label{display:block;font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin-bottom:2px}
+.tb .title{font-size:24px;font-weight:700;letter-spacing:.05em;line-height:1.15;padding:10px}
+.tb .sign{font-family:'Allura',cursive;font-size:28px;line-height:1}
+.status{font-size:24px;font-weight:700;letter-spacing:.06em}
+.bar{height:10px;border:1px solid var(--line);margin-top:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);transition:width .5s}
+.stamp{position:absolute;right:30px;top:120px;transform:rotate(-12deg);border:3px double var(--done);color:var(--done);padding:6px 16px;font-size:26px;font-weight:700;letter-spacing:.14em;opacity:0;pointer-events:none;transition:opacity .6s;background:rgba(13,17,22,.4)}
+.stamp.on{opacity:.92}
+
+/* ---------- toolbar ---------- */
+.bar-tools{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px;align-items:center}
+button,select,input,textarea{font:inherit;color:var(--line)}
+.btn{background:transparent;border:1px solid var(--line);padding:6px 12px;font-size:12px;letter-spacing:.1em;cursor:pointer;text-transform:uppercase;font-family:'B612 Mono',monospace}
+.btn:hover,.btn.act{background:var(--line);color:var(--blue1)}
+.btn:focus-visible,.cb:focus-visible,summary:focus-visible{outline:2px solid var(--prog);outline-offset:2px}
+.sp{flex:1}
+.sec{font-size:13px;letter-spacing:.28em;text-transform:uppercase;margin:30px 0 8px;display:flex;align-items:center;gap:12px}
+.sec::after{content:"";flex:1;border-top:1px solid var(--line)}
+.sec b{border:1px solid var(--line);padding:2px 8px}
+
+/* ---------- parts list ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px;background:rgba(13,17,22,.22)}
+th{font-size:11px;letter-spacing:.16em;text-align:left;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line);background:rgba(13,17,22,.35);font-weight:700}
+td{padding:5px 8px;border:1px solid rgba(231,240,249,.55);vertical-align:middle}
+td.n{width:56px;font-family:'B612 Mono',monospace;color:var(--dim)}
+td.t{width:92px;font-size:11px;letter-spacing:.08em}
+td.h{width:56px;text-align:right;font-family:'B612 Mono',monospace}
+td.s{width:150px;white-space:nowrap}
+tr.done td.d{text-decoration:line-through;text-decoration-color:rgba(159,227,180,.8);color:rgba(231,240,249,.62)}
+tr.prog td.d{color:var(--prog)}
+tr.ms td{background:rgba(231,240,249,.09);font-weight:700}
+tr.ms td.d::before{content:"◆ ";}
+.cb{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;border:0;padding:2px 0;font-size:12px;letter-spacing:.06em}
+.box{width:20px;height:20px;border:1.5px solid var(--line);display:inline-grid;place-items:center;flex:none;position:relative}
+.box svg{width:16px;height:16px;opacity:0;stroke:var(--done);stroke-width:2.6;fill:none}
+.cb[data-s="2"] .box svg{opacity:1}
+.cb[data-s="1"] .box{background:repeating-linear-gradient(135deg,var(--prog) 0 2px,transparent 2px 5px);border-color:var(--prog)}
+.cb[data-s="2"] .box{border-color:var(--done)}
+.cb .lb{color:var(--dim)} .cb[data-s="1"] .lb{color:var(--prog)} .cb[data-s="2"] .lb{color:var(--done)}
+.noteBtn{background:none;border:0;cursor:pointer;opacity:.55;font-size:14px;padding:0 4px}
+.noteBtn.has{opacity:1;color:var(--prog)}
+.noteRow td{padding:0;border-top:0}
+.noteRow textarea{width:100%;min-height:62px;background:rgba(13,17,22,.45);border:0;border-left:3px solid var(--prog);padding:8px 12px;resize:vertical;font-family:'Architects Daughter',cursive;font-size:16px}
+.noteRow textarea:focus{outline:none}
+
+/* ---------- phase ---------- */
+details.ph{margin-top:22px}
+details.ph>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:8px 0;border-bottom:2px solid var(--line)}
+details.ph>summary::-webkit-details-marker{display:none}
+.phn{border:2px solid var(--line);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:rgba(13,17,22,.3)}
+.phname{font-size:18px;font-weight:700;letter-spacing:.05em}
+.phsub{color:var(--dim);font-family:'Architects Daughter',cursive;font-size:15px}
+.phmeta{text-align:right;font-size:12px}
+.phmeta .bar{width:150px;margin-left:auto}
+details.ph[open]>summary .chev{transform:rotate(90deg)}
+.chev{display:inline-block;transition:transform .2s;margin-right:6px}
+.phbody{padding-top:10px}
+.tw{overflow-x:auto;max-width:100%}
+td.pg{width:210px}
+a.vid{color:var(--prog);text-decoration:none;font-size:11px;white-space:nowrap;margin-left:6px;border-bottom:1px dotted var(--prog)}
+a.vid:hover{border-bottom-style:solid}
+a:focus-visible,tr:focus-visible{outline:2px solid var(--prog);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn.warn{background:var(--prog);color:var(--blue1);border-color:var(--prog)}
+.empty{padding:18px;text-align:center;color:var(--dim);border:1px dashed var(--dim);margin-top:14px}
+#logMsg{font-size:11px;color:var(--prog);min-height:15px;margin:-4px 0 4px}
+@media(max-width:600px){
+  .sheet{padding:18px 12px 26px;outline-offset:-6px}
+  th.t,td.t{display:none}
+  .cb .lb{display:none}
+  td.s{width:auto}td.n{width:auto}td.pg{width:70px}
+  .phname{font-size:15px}.phn{width:36px;height:36px;font-size:15px}
+  .phmeta .bar{width:80px}
+  details.ph>summary{gap:10px}
+  .tb .title{font-size:20px}
+  .stamp{right:8px;top:56px;font-size:20px}
+  th,td{padding:4px 5px}
+  th{letter-spacing:.04em}
+  td.n{font-size:11px}
+  td.h{width:auto}
+  a.vid{display:block;margin:2px 0 0;white-space:normal;width:max-content;max-width:100%}
+}
+.callout{margin:10px 0 12px;font-family:'Architects Daughter',cursive;font-size:16px;color:var(--line);position:relative;padding-left:44px}
+.callout::before{content:"NOT";position:absolute;left:0;top:2px;font:700 11px 'B612 Mono',monospace;border:1px solid var(--line);padding:1px 4px;letter-spacing:.1em}
+
+/* ---------- log ---------- */
+.logwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.logwrap{grid-template-columns:1fr}}
+.form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.form input{background:rgba(13,17,22,.4);border:1px solid var(--line);padding:6px 8px;font-size:13px;min-width:0}
+.form input[type=text]{flex:1;min-width:140px}
+.form input[type=number]{width:76px}
+.chart{display:flex;align-items:flex-end;gap:5px;height:130px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 6px 0;background:linear-gradient(transparent 24px,var(--faint) 25px) 0 0/100% 32px;position:relative;margin-bottom:22px}
+.chart .b{flex:1;background:repeating-linear-gradient(135deg,var(--line) 0 2px,rgba(231,240,249,.25) 2px 5px);min-height:1px;position:relative}
+.chart .b span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--dim);font-family:'B612 Mono',monospace}
+.chart .b em{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal;font-family:'B612 Mono',monospace}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin-top:30px}
+.kpis div{padding:8px 10px;border-right:1px solid var(--line);background:rgba(13,17,22,.22)}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-size:22px;font-family:'B612 Mono',monospace}
+.kpis label{font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.entries{margin:14px 0 0;padding:0;list-style:none;max-height:190px;overflow:auto;font-size:12px}
+.entries li{display:flex;gap:10px;padding:4px 0;border-bottom:1px dotted var(--dim)}
+.entries li span:nth-child(2){flex:1}
+.entries button{background:none;border:0;cursor:pointer;opacity:.6}
+footer{margin-top:34px;font-size:11px;color:var(--dim);letter-spacing:.1em;text-align:center}
+@media print{body{background:#fff;padding:0}.sheet{box-shadow:none}.bar-tools,.noteBtn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main class="sheet" id="sheet">
+
+  <section class="top">
+    <div class="fig" aria-label="Çizim 1: Java fincanı">
+      <svg viewBox="0 0 420 250" fill="none" stroke="#E7F0F9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fincan teknik çizimi">
+        <path d="M180 18V232M60 150H330" stroke-dasharray="14 4 2 4" stroke-width="1" opacity=".7"/>
+        <path d="M150 90c-16-14 16-26 0-40M180 86c-16-14 16-28 0-44M210 90c-16-14 16-26 0-40" stroke-width="1.8" stroke-dasharray="6 4">
+          <animate attributeName="stroke-dashoffset" values="0;-40" dur="3s" repeatCount="indefinite"/>
+        </path>
+        <path d="M100 110h160v52c0 34-30 58-80 58s-80-24-80-58z" fill="rgba(231,240,249,.06)"/>
+        <ellipse cx="180" cy="110" rx="80" ry="12"/>
+        <path d="M260 126c40-6 52 38 6 52M258 138c26-2 30 22 4 28" />
+        <path d="M118 140c0 30 10 44 28 56M130 134l28 58M150 130l38 66M172 128l34 60M196 128l30 48" stroke-width=".8" opacity=".5"/>
+        <ellipse cx="180" cy="236" rx="110" ry="9" opacity=".7"/>
+        <path d="M100 100V84M260 100V84M100 90H260" stroke-width="1"/><path d="M100 90l8-3v6zM260 90l-8-3v6z" fill="#E7F0F9"/>
+        <text x="180" y="80" fill="#E7F0F9" stroke="none" font-size="11" text-anchor="middle" font-family="B612 Mono,monospace">Ø 160</text>
+        <path d="M296 110H312M296 220H312M306 110V220" stroke-width="1"/><path d="M306 110l-3 8h6zM306 220l-3-8h6z" fill="#E7F0F9"/>
+        <text x="322" y="168" fill="#E7F0F9" stroke="none" font-size="11" font-family="B612 Mono,monospace">110</text>
+        <path d="M262 178L350 206" stroke-width="1"/><circle cx="360" cy="209" r="11"/>
+        <text x="360" y="213" fill="#E7F0F9" stroke="none" font-size="12" text-anchor="middle" font-family="B612 Mono,monospace">1</text>
+        <text x="236" y="40" fill="#E7F0F9" stroke="none" font-size="16" font-family="Architects Daughter,cursive">+ 1 (bir) JVM ekle.</text>
+      </svg>
+      <div class="cap hand">FİG. 1<small>JAVA · KESİT GÖRÜNÜŞ</small></div>
+    </div>
+
+    <div class="tb" aria-label="Başlık bloğu">
+      <div class="row" style="grid-template-columns:1fr"><div class="c title">JAVA'DA %100 USTALIK</div></div>
+      <div class="row" style="grid-template-columns:1.4fr 1fr">
+        <div class="c"><label>Mühendis</label><input id="who" class="sign" value="" placeholder="Adın" style="background:none;border:0;width:100%;padding:0" aria-label="Adın"></div>
+        <div class="c"><label>Başlangıç</label><span id="start" class="mono">—</span></div>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="c"><label>Çizim No</label><span class="mono">JV-001</span></div>
+        <div class="c"><label>Ölçek</label><span class="mono">1 : 1</span></div>
+        <div class="c"><label>Sayfa</label><span class="mono" id="sheetsCount">9 / 9</span></div>
+      </div>
+      <div class="row" style="grid-template-columns:1fr">
+        <div class="c"><label>Durum</label><div class="status" id="status">TASLAK</div>
+          <div class="bar" role="progressbar" aria-label="Genel ilerleme" aria-valuemin="0" aria-valuemax="100" id="pbar"><i id="pfill" style="width:0"></i></div></div>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 1fr">
+        <div class="c"><label>Tamamlanan</label><span class="mono" id="cDone">0 / 0</span></div>
+        <div class="c"><label>Sonraki parça</label><span id="nextUp" style="font-size:12px">—</span></div>
+      </div>
+    </div>
+    <div class="stamp" id="stamp">ONAYLANDI</div>
+  </section>
+
+  <div class="kpis">
+    <div><b id="kPct">0%</b><label>Genel ilerleme</label></div>
+    <div><b id="kHours">0 sa</b><label>Çalışılan süre</label></div>
+    <div><b id="kStreak">0 gün</b><label>Seri (üst üste)</label></div>
+    <div><b id="kEta">—</b><label id="kEtaL">Tahmini bitiş</label></div>
+  </div>
+
+  <div class="bar-tools">
+    <button class="btn act" data-f="all">Tümü</button>
+    <button class="btn" data-f="open">Kalan</button>
+    <button class="btn" data-f="prog">Devam eden</button>
+    <button class="btn" data-f="done">Biten</button>
+    <span class="sp"></span>
+    <button class="btn" id="expand">Hepsini aç</button>
+    <button class="btn" id="exp">Yedekle</button>
+    <button class="btn" id="imp">İçe aktar</button>
+    <button class="btn" id="rst">Sıfırla</button>
+  </div>
+  <div id="bk" hidden style="margin:8px 0 0">
+    <textarea id="bkt" rows="4" aria-label="Yedek verisi" style="width:100%;background:rgba(13,17,22,.45);border:1px solid var(--line);padding:8px;font:12px 'B612 Mono',monospace" placeholder="Yedeği buraya yapıştır ve 'Uygula'ya bas."></textarea>
+    <div style="display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap"><button class="btn" id="bkApply" type="button">Uygula</button><button class="btn" id="bkClose" type="button">Kapat</button><span id="bkMsg" class="mono" style="font-size:11px;color:var(--dim)"></span></div>
+  </div>
+
+  <h2 class="sec"><b>A</b> Genel Bakış · Faz Listesi</h2>
+  <div class="tw"><table id="overview" aria-label="Faz özeti"><thead><tr><th>No</th><th>Faz</th><th>Parça</th><th style="text-align:right">Saat</th><th>İlerleme</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 class="sec"><b>B</b> Parça Listeleri · Çalışma Planı</h2>
+  <div class="callout">Ana kaynak: <a href="https://www.youtube.com/watch?v=xTtL8E4LzTQ" target="_blank" rel="noopener" style="color:var(--prog)">Bro Code, Java Full Course 2025 (YouTube, 12 sa)</a>. Konu sırası videonun bölümlerini izler, zaman damgası ve süre yanında yazıyor; ◆ işaretliler videodaki proje bölümleridir. Ek egzersiz için <a href="https://java-programming.mooc.fi/" target="_blank" rel="noopener" style="color:var(--prog)">MOOC.fi</a>. EK fazlar videonun kapsamadığı konulardır. Durum düğmesine bas: bekliyor → devam (taralı) → tamam (✓). Kalem simgesiyle parçaya not ekle. Her fazın sonunda ◆ ile işaretli bir montaj projesi var; onu bitirmeden faz bitmiş sayılmaz.</div>
+  <div id="phases"></div>
+
+  <h2 class="sec"><b>C</b> Çalışma Günlüğü</h2>
+  <div class="logwrap">
+    <div>
+      <form class="form" id="logForm">
+        <input type="date" id="ld" required aria-label="Tarih">
+        <input type="number" id="lh" step="0.25" min="0.25" max="16" inputmode="decimal" placeholder="saat" required aria-label="Saat">
+        <input type="text" id="lt" placeholder="Ne çalıştın?" aria-label="Ne çalıştın">
+        <button class="btn" type="submit">Kaydet</button>
+      </form>
+      <div id="logMsg" class="mono" role="status" aria-live="polite"></div>
+      <ul class="entries" id="entries"></ul>
+    </div>
+    <div>
+      <div class="mono" style="font-size:11px;letter-spacing:.18em;color:var(--dim);margin-bottom:22px">SON 14 GÜN · SAAT</div>
+      <div class="chart" id="chart"></div>
+    </div>
+  </div>
+
+  <footer class="mono">JAVA USTALIK PLANI · İLERLEME TARAYICIDA SAKLANIR (localStorage) · YEDEKLE DÜĞMESİYLE DIŞA AKTAR</footer>
+</main>
+
+<script>
+(()=>{
+const T={T:'TEORİ',P:'PRATİK',J:'PROJE'};
+// [ad, tür, saat]
+const PLAN=[{"n":"Faz 1 · Temeller","sub":"Bro Code · Java Full Course 2025 · giriş, değişkenler, girdi, aritmetik","items":[["#1 introduction to java (00:00:00 · 11 dk)","T",0.5],["#2 variables (00:10:58 · 21 dk)","T",0.5],["#3 user input (00:31:30 · 16 dk)","T",0.5],["◆ Proje: #4 mad libs game (00:47:25 · 7 dk)","J",0.5],["#5 arithmetic (00:54:08 · 8 dk)","T",0.5],["◆ Proje: #6 shopping cart program (01:02:29 · 7 dk)","J",0.5]]},{"n":"Faz 2 · Koşullar ve Math","sub":"Bro Code · Java Full Course 2025 · if, random, Math, printf","items":[["#7 if statements (01:09:00 · 13 dk)","T",0.5],["#8 random numbers (01:22:28 · 5 dk)","T",0.5],["#9 math class (01:27:28 · 15 dk)","T",0.5],["#10 printf (01:42:37 · 14 dk)","T",0.5],["◆ Proje: #11 compound interest calculator (01:56:14 · 8 dk)","J",0.5],["#12 nested if statements (02:03:47 · 7 dk)","T",0.5]]},{"n":"Faz 3 · String ve Operatörler","sub":"Bro Code · Java Full Course 2025 · String, ternary, switch, mantıksal","items":[["#13 string methods (02:10:20 · 9 dk)","T",0.5],["#14 substrings (02:18:55 · 8 dk)","T",0.5],["◆ Proje: #15 weight converter (02:27:00 · 8 dk)","J",0.5],["#16 ternary operator (02:35:19 · 6 dk)","T",0.5],["◆ Proje: #17 temperature converter (02:41:10 · 8 dk)","J",0.5],["#18 enhanced switches (02:49:05 · 9 dk)","T",0.5],["◆ Proje: #19 calculator program (02:57:42 · 12 dk)","J",0.5],["#20 logical operators (03:09:58 · 11 dk)","T",0.5]]},{"n":"Faz 4 · Döngüler","sub":"Bro Code · Java Full Course 2025 · while, for, break, nested","items":[["#21 while loops (03:21:23 · 12 dk)","T",0.5],["◆ Proje: #22 number guessing game (03:33:47 · 10 dk)","J",0.5],["#23 for loops (03:43:33 · 10 dk)","T",0.5],["#24 break & continue (03:53:33 · 2 dk)","T",0.5],["#25 nested loops (03:55:45 · 9 dk)","T",0.5]]},{"n":"Faz 5 · Metotlar","sub":"Bro Code · Java Full Course 2025 · metot, overload, scope","items":[["#26 methods (04:04:27 · 15 dk)","T",0.5],["#27 overloaded methods (04:19:51 · 6 dk)","T",0.5],["#28 variable scope (04:25:59 · 5 dk)","T",0.5],["◆ Proje: #29 banking program (04:30:57 · 20 dk)","J",0.5],["◆ Proje: #30 dice roller program (04:51:26 · 12 dk)","J",0.5]]},{"n":"Faz 6 · Diziler","sub":"Bro Code · Java Full Course 2025 · array, varargs, 2D array","items":[["#31 arrays (05:03:26 · 9 dk)","T",0.5],["#32 enter user input into an array (05:12:35 · 8 dk)","T",0.5],["#33 search an array (05:20:38 · 7 dk)","T",0.5],["#34 varargs (05:28:07 · 6 dk)","T",0.5],["#35 2d arrays (05:34:36 · 10 dk)","T",0.5],["◆ Proje: #36 quiz game (05:44:13 · 15 dk)","J",0.5],["◆ Proje: #37 rock paper scissors (05:59:14 · 16 dk)","J",0.5],["◆ Proje: #38 slot machine (06:15:02 · 27 dk)","J",1]]},{"n":"Faz 7 · OOP Temelleri","sub":"Bro Code · Java Full Course 2025 · sınıf, constructor, static","items":[["#39 object-oriented programming (06:41:47 · 10 dk)","T",0.5],["#40 constructors (06:51:38 · 10 dk)","T",0.5],["#41 overloaded constructors (07:01:45 · 7 dk)","T",0.5],["#42 array of objects (07:08:22 · 6 dk)","T",0.5],["#43 static (07:14:07 · 8 dk)","T",0.5]]},{"n":"Faz 8 · Kalıtım ve Polimorfizm","sub":"Bro Code · Java Full Course 2025 · inheritance, interface, getter/setter, composition","items":[["#44 inheritance (07:22:04 · 9 dk)","T",0.5],["#45 super (07:31:09 · 10 dk)","T",0.5],["#46 method overriding (07:41:37 · 5 dk)","T",0.5],["#47 toString method (07:46:08 · 6 dk)","T",0.5],["#48 abstraction (07:51:58 · 10 dk)","T",0.5],["#49 interfaces (08:01:30 · 6 dk)","T",0.5],["#50 polymorphism (08:07:44 · 7 dk)","T",0.5],["#51 runtime polymorphism (08:14:27 · 5 dk)","T",0.5],["#52 getters and setters (08:19:35 · 10 dk)","T",0.5],["#53 aggregation (08:29:39 · 9 dk)","T",0.5],["#54 composition (08:39:02 · 6 dk)","T",0.5]]},{"n":"Faz 9 · Koleksiyon, Hata ve Dosyalar","sub":"Bro Code · Java Full Course 2025 · ArrayList, exception, dosya I/O","items":[["#55 wrapper classes (08:45:17 · 11 dk)","T",0.5],["#56 arraylists (08:55:51 · 10 dk)","T",0.5],["#57 exception handling (09:05:29 · 8 dk)","T",0.5],["#58 write files (09:13:28 · 9 dk)","T",0.5],["#59 read files (09:21:58 · 7 dk)","T",0.5],["◆ Proje: #60 music player (09:28:50 · 14 dk)","J",0.5],["◆ Proje: #61 hangman game (09:43:10 · 29 dk)","J",1]]},{"n":"Faz 10 · İleri Konular","sub":"Bro Code · Java Full Course 2025 · tarih, generics, HashMap, enum, thread","items":[["#62 dates & times (10:11:42 · 9 dk)","T",0.5],["#63 anonymous classes (10:20:24 · 5 dk)","T",0.5],["#64 timertasks (10:25:23 · 6 dk)","T",0.5],["◆ Proje: #65 countdown timer (10:31:45 · 7 dk)","J",0.5],["#66 generics (10:38:16 · 14 dk)","T",0.5],["#67 hashmaps (10:52:09 · 10 dk)","T",0.5],["#68 enums (11:02:38 · 10 dk)","T",0.5],["#69 threading (11:12:45 · 10 dk)","T",0.5],["#70 multithreading (11:23:04 · 8 dk)","T",0.5],["◆ Proje: #71 alarm clock (11:31:02 · 29 dk)","J",1]]},{"n":"PRATİK · MOOC.fi Egzersizleri","sub":"Videoyu izledikçe aynı konunun egzersizlerini java-programming.mooc.fi'de yap","items":[["◆ Bölüm 1 · Başlangıç egzersizleri","J",8],["◆ Bölüm 2 · Döngüler ve Metotlar egzersizleri","J",8],["◆ Bölüm 3 · Listeler, Diziler, String egzersizleri","J",8],["◆ Bölüm 4 · OOP Giriş egzersizleri","J",8],["◆ Bölüm 5 · OOP Derinleşiyor egzersizleri","J",8],["◆ Bölüm 6 · Mimari ve Test egzersizleri","J",8],["◆ Bölüm 7 · Paradigmalar ve Algoritmalar egzersizleri","J",8],["◆ Bölüm 8 · HashMap egzersizleri","J",8],["◆ Bölüm 9 · Kalıtım, Interface egzersizleri","J",8],["◆ Bölüm 10 · Stream ve Comparable egzersizleri","J",8],["◆ Bölüm 11 · Exception, Dosyalar egzersizleri","J",8],["◆ Bölüm 12 · Generics egzersizleri","J",8],["◆ Bölüm 13 · Grafik Arayüz (JavaFX) egzersizleri","J",8],["◆ Bölüm 14 · Maven ve Bitirme egzersizleri","J",8]]},{"n":"EK · Modern Java (8 → 21)","sub":"MOOC.fi dışı: Lambda, Stream, record, pattern matching","items":[["Lambda ifadeleri ve fonksiyonel arayüzler","T",4],["Method reference","T",1],["Stream API: filter, map, reduce, collect","P",6],["Collectors: groupingBy, partitioningBy, joining","P",3],["Optional doğru kullanımı","T",2],["var, text blocks, enhanced instanceof","T",2],["record ve sealed sınıflar","T",3],["switch ifadeleri ve pattern matching","T",3],["◆ Proje: Stream ile CSV veri analizi aracı","J",8]]},{"n":"EK · Eşzamanlılık ve JVM İçi","sub":"MOOC.fi dışı: Thread'ler, bellek modeli, performans","items":[["Thread, Runnable, yaşam döngüsü","T",3],["synchronized, volatile, race condition","T",4],["Lock, Atomic sınıflar","T",3],["ExecutorService ve thread havuzları","P",4],["CompletableFuture","P",4],["Concurrent koleksiyonlar","T",2],["Virtual threads (Java 21)","T",3],["Java Memory Model, happens-before","T",4],["Heap, stack, Garbage Collector türleri","T",5],["ClassLoader ve reflection temelleri","T",3],["Profiling: JFR, VisualVM, heap dump okuma","P",4],["◆ Proje: Çok iş parçacıklı web crawler","J",10]]},{"n":"EK · Araçlar ve Test","sub":"MOOC.fi dışı: Profesyonel iş akışı","items":[["Git temelleri: branch, merge, rebase, PR","P",4],["Maven: pom, yaşam döngüsü, bağımlılıklar","P",3],["Gradle temelleri","P",2],["JUnit 5: assert, parametreli test, lifecycle","P",4],["Mockito ve mock/stub kavramı","P",3],["TDD uygulaması (kırmızı-yeşil-refactor)","P",4],["Loglama: SLF4J + Logback","P",2],["Debugger ile adım adım hata ayıklama","P",2],["Kod kalitesi: Checkstyle, SpotBugs, Jacoco","P",2],["◆ Proje: Önceki bir projeyi %80 test kapsamına çıkar","J",8]]},{"n":"EK · Veritabanı ve Web","sub":"MOOC.fi dışı: JDBC → JPA → Spring Boot REST API","items":[["SQL temelleri: SELECT, JOIN, GROUP BY, indeks","T",6],["JDBC ve bağlantı havuzu (HikariCP)","P",3],["JPA/Hibernate: entity, ilişkiler, lazy/eager","T",6],["Spring Core: IoC, DI, bean yaşam döngüsü","T",5],["Spring Boot: autoconfig, properties, profiller","P",4],["REST tasarımı + Spring MVC controller","P",5],["Spring Data JPA, repository, sorgular","P",4],["Validation ve global exception handling","P",3],["DTO, MapStruct, katmanlı mimari","P",3],["Spring Security + JWT","P",6],["Flyway/Liquibase ile migration","P",2],["OpenAPI/Swagger dokümantasyonu","P",1],["◆ Proje: Kimlik doğrulamalı REST API (ör. görev yöneticisi)","J",20]]},{"n":"EK · Algoritma ve Veri Yapıları","sub":"MOOC.fi dışı: Diğer fazlarla paralel çalış: günde 30-45 dk","items":[["Big-O karmaşıklık analizi","T",3],["Linked list, stack, queue kendin yaz","P",4],["Hash tablo iç yapısı","T",3],["Ağaçlar: BST, heap, trie","T",5],["Graf: BFS, DFS, en kısa yol","T",5],["Sıralama ve arama algoritmaları","P",4],["Recursion, backtracking","P",4],["Dinamik programlama","P",6],["İki işaretçi / sliding window kalıpları","P",3],["◆ Hedef: 100 LeetCode sorusu (en az 40 medium)","J",40]]},{"n":"EK · Profesyonel Seviye","sub":"MOOC.fi dışı: Mimari, dağıtım, ölçekleme","items":[["Tasarım kalıpları: Creational / Structural / Behavioral","T",8],["Clean Code, refactoring, kod okuma","T",5],["Clean / Hexagonal mimari, DDD temelleri","T",6],["Docker: Dockerfile, compose, Java imajı","P",4],["CI/CD: GitHub Actions ile build-test-deploy","P",4],["Mikroservisler, API gateway, resilience (Resilience4j)","T",6],["Mesajlaşma: Kafka veya RabbitMQ","P",6],["Caching: Redis, Caffeine","P",3],["Performans ayarı, JVM flag'leri, benchmark (JMH)","T",5],["Gözlemlenebilirlik: Micrometer, Prometheus, trace","P",4],["◆ Capstone: Docker'lı, testli, CI'lı mikroservis projesi (GitHub'da yayında)","J",40]]}];
+
+const KEY='java-blueprint-v4';
+const blank=()=>({st:{},notes:{},log:[],who:'',start:null});
+const DATE=/^\d{4}-\d\d-\d\d$/;
+// yedekten veya depodan gelen veriyi doğrula, bozuk alanları at
+function clean(s){const o=blank();if(!s||typeof s!=='object')return o;
+  const ids=new Set(all.map(a=>a.id));
+  if(s.st&&typeof s.st==='object')for(const k in s.st){const v=+s.st[k];if(ids.has(k)&&(v===1||v===2))o.st[k]=v}
+  if(s.notes&&typeof s.notes==='object')for(const k in s.notes)if(ids.has(k)&&typeof s.notes[k]==='string'&&s.notes[k].trim())o.notes[k]=s.notes[k].slice(0,2000);
+  if(Array.isArray(s.log))o.log=s.log.filter(l=>l&&DATE.test(l.d)&&+l.h>0&&+l.h<=24).map(l=>({d:l.d,h:Math.round(+l.h*100)/100,t:String(l.t||'').slice(0,200)}));
+  if(typeof s.who==='string')o.who=s.who.slice(0,60);
+  if(typeof s.start==='string'&&DATE.test(s.start))o.start=s.start;
+  return o}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.st)return clean(s)}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const all=[];PLAN.forEach((p,pi)=>p.items.forEach((it,ii)=>all.push({pi,ii,id:pi+'-'+ii,name:it[0].replace(/^◆ /,''),ms:it[0].startsWith('◆'),type:it[1],h:it[2]})));
+let S=load();
+const stOf=x=>S.st[x]||0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let filter='all';
+const openNotes=new Set();
+const CHECK='<svg viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8.5"/></svg>';
+const LABEL=['BEKLİYOR','DEVAM','TAMAM'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function firstActive(){const a=all.find(a=>stOf(a.id)!==2);return a?a.pi:0}
+
+const nf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2});
+const fmt=n=>nf.format(n);
+const VID='xTtL8E4LzTQ';
+const shown=s=>filter==='all'||(filter==='open'&&s!==2)||(filter==='prog'&&s===1)||(filter==='done'&&s===2);
+const openState=new Set();
+// Bro Code bölümleri videonun o dakikasına, MOOC.fi satırları ilgili bölüme bağlanır
+function linkFor(a){
+  const p=PLAN[a.pi];
+  const m=a.name.match(/^(.*?)\s*\((\d\d):(\d\d):(\d\d) · (\d+) dk\)$/);
+  if(m&&/^Bro Code/.test(p.sub)){const sec=(+m[2])*3600+(+m[3])*60+(+m[4]);
+    return{title:m[1],href:`https://www.youtube.com/watch?v=${VID}&t=${sec}s`,label:`▶ ${m[2]}:${m[3]}:${m[4]} · ${m[5]} dk`,aria:`Videoda aç: ${m[1]}`}}
+  const b=a.name.match(/Bölüm (\d+)/);
+  if(b&&/^PRATİK/.test(p.n))return{title:a.name,href:`https://java-programming.mooc.fi/part-${b[1]}`,label:'↗ MOOC.fi',aria:`MOOC.fi bölüm ${b[1]} egzersizlerini aç`};
+  return{title:a.name};
+}
+
+function render(focusId){
+  const wrap=$('#phases');
+  wrap.innerHTML='';
+  let anyShown=false;
+  PLAN.forEach((p,pi)=>{
+    const its=all.filter(a=>a.pi===pi);
+    const vis=its.filter(a=>shown(stOf(a.id)));
+    if(!vis.length)return;
+    anyShown=true;
+    const doneN=its.filter(a=>stOf(a.id)===2).length, totH=its.reduce((s,a)=>s+a.h,0);
+    const doneH=its.filter(a=>stOf(a.id)===2).reduce((s,a)=>s+a.h,0);
+    const pct=Math.round(doneN/its.length*100);
+    const d=document.createElement('details');d.className='ph';d.dataset.p=pi;
+    d.open=filter==='all'?openState.has(String(pi)):true;
+    d.innerHTML=`<summary><div class="phn mono">${pad(pi+1)}</div><div><div class="phname">${esc(p.n.toUpperCase())}</div><div class="phsub">${esc(p.sub)}</div></div>
+      <div class="phmeta mono"><span class="chev">▸</span>${doneN}/${its.length} · ${fmt(doneH)}/${fmt(totH)} sa · ${pct}%<div class="bar"><i style="width:${pct}%"></i></div></div></summary>
+      <div class="phbody"><div class="tw"><table><thead><tr><th>No</th><th>Parça / Konu</th><th class="t">Tür</th><th style="text-align:right">Saat</th><th>Durum</th><th><span class="sr">Not</span></th></tr></thead><tbody></tbody></table></div></div>`;
+    const tb=d.querySelector('tbody');
+    vis.forEach(a=>{
+      const s=stOf(a.id), L=linkFor(a);
+      const tr=document.createElement('tr');tr.className=(s===2?'done ':s===1?'prog ':'')+(a.ms?'ms':'');
+      const hasNote=!!(S.notes[a.id]||'').trim();
+      tr.innerHTML=`<td class="n">${pad(pi+1)}.${pad(a.ii+1)}</td><td class="d">${esc(L.title)}${L.href?` <a class="vid mono" href="${L.href}" target="_blank" rel="noopener" aria-label="${esc(L.aria)}">${esc(L.label)}</a>`:''}</td><td class="t mono">${a.ms?'MONTAJ':T[a.type]}</td><td class="h">${fmt(a.h)}</td>
+        <td class="s"><button class="cb" data-id="${a.id}" data-s="${s}" aria-label="${esc(L.title)}: ${LABEL[s]}"><span class="box">${CHECK}</span><span class="lb mono">${LABEL[s]}</span></button></td>
+        <td style="width:34px;text-align:center"><button class="noteBtn${hasNote?' has':''}" data-note="${a.id}" aria-label="Not: ${esc(L.title)}" title="Not">✎</button></td>`;
+      tb.appendChild(tr);
+      if(hasNote||openNotes.has(a.id))addNote(tr,a.id);
+    });
+    wrap.appendChild(d);
+  });
+  if(!anyShown)wrap.innerHTML=`<div class="empty mono">${filter==='prog'?'Şu an devam eden parça yok.':filter==='done'?'Henüz biten parça yok.':'Kalan parça yok, plan tamam.'}</div>`;
+
+  const ov=$('#overview tbody');ov.innerHTML='';
+  PLAN.forEach((p,pi)=>{
+    const its=all.filter(a=>a.pi===pi),dn=its.filter(a=>stOf(a.id)===2).length,pct=Math.round(dn/its.length*100);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="n">${pad(pi+1)}</td><td>${esc(p.n)}</td><td class="mono">${dn}/${its.length}</td><td class="h">${fmt(its.reduce((s,a)=>s+a.h,0))}</td>
+      <td class="pg"><div class="bar" style="margin:0"><i style="width:${pct}%"></i></div></td>`;
+    tr.style.cursor='pointer';tr.tabIndex=0;tr.setAttribute('aria-label',`${p.n}: yüzde ${pct}, faza git`);
+    const go=()=>{if(filter!=='all'){filter='all';document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('act',b.dataset.f==='all'))}openState.add(String(pi));render();const d=document.querySelector(`details[data-p="${pi}"]`);if(d)d.scrollIntoView({behavior:'smooth',block:'start'})};
+    tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+    ov.appendChild(tr);
+  });
+
+  const dn=all.filter(a=>stOf(a.id)===2).length, pct=Math.round(dn/all.length*100);
+  $('#cDone').textContent=`${dn} / ${all.length}`;
+  $('#kPct').textContent=pct+'%';
+  $('#pfill').style.width=pct+'%';$('#pbar').setAttribute('aria-valuenow',pct);
+  $('#status').textContent=pct===100?'ONAYLANDI':pct>=60?'İNŞAAT: İLERİ AŞAMA':pct>0?'İNŞAAT HALİNDE':'TASLAK';
+  $('#stamp').classList.toggle('on',pct===100);
+  const nx=all.find(a=>stOf(a.id)===1)||all.find(a=>stOf(a.id)===0);
+  $('#nextUp').textContent=nx?`${pad(nx.pi+1)}.${pad(nx.ii+1)} ${linkFor(nx).title}`:'Hepsi tamam';
+  $('#sheetsCount').textContent=`${PLAN.length} / ${PLAN.length}`;
+
+  const tot=S.log.reduce((s,l)=>s+l.h,0);
+  $('#kHours').textContent=fmt(Math.round(tot*10)/10)+' sa';
+  $('#kStreak').textContent=streak()+' gün';
+  const remH=all.filter(a=>stOf(a.id)!==2).reduce((s,a)=>s+a.h,0);
+  const logDays=[...new Set(S.log.map(l=>l.d))].sort();
+  // tempo: ilk kayıttan bugüne geçen takvim günü başına saat (en az 7 gün); en az 3 farklı günlük kayıt gerekir
+  if(remH===0){$('#kEta').textContent='Bitti!';$('#kEtaL').textContent='Tahmini bitiş'}
+  else if(logDays.length>=3&&tot>0){
+    const span=Math.max(7,Math.round((new Date(today()+'T00:00')-new Date(logDays[0]+'T00:00'))/864e5)+1);
+    const pace=tot/span;const e=new Date();e.setDate(e.getDate()+Math.ceil(remH/pace));
+    $('#kEta').textContent=e.toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
+    $('#kEtaL').textContent=`Tahmini bitiş · günde ${fmt(Math.round(pace*10)/10)} sa`;
+  }else{$('#kEta').textContent=fmt(remH)+' sa kaldı';$('#kEtaL').textContent='Tarih için 3 gün kayıt gir'}
+  renderLog();
+  syncExpand();
+  if(focusId){const el=document.querySelector(`.cb[data-id="${focusId}"]`);if(el)el.focus({preventScroll:true})}
+}
+function syncExpand(){const ds=[...document.querySelectorAll('details.ph')];$('#expand').textContent=ds.length&&ds.every(d=>d.open)?'Hepsini kapat':'Hepsini aç'}
+function addNote(tr,nid){
+  const r=document.createElement('tr');r.className='noteRow';
+  r.innerHTML=`<td colspan="6"><textarea data-nt="${nid}" maxlength="2000" placeholder="Not: ne öğrendin, nerede takıldın, kaynak linki…" aria-label="Not">${esc(S.notes[nid]||'')}</textarea></td>`;
+  tr.after(r);
+}
+function streak(){
+  const ds=new Set(S.log.map(l=>l.d));let n=0;const d=new Date();
+  if(!ds.has(today()))d.setDate(d.getDate()-1);
+  while(ds.has(keyOf(d))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function renderLog(){
+  const ul=$('#entries');ul.innerHTML='';
+  [...S.log].map((l,i)=>({...l,i})).sort((a,b)=>b.d.localeCompare(a.d)||b.i-a.i).slice(0,60).forEach(l=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="mono">${esc(l.d.slice(8)+'.'+l.d.slice(5,7))}</span><span>${esc(l.t||'—')}</span><span class="mono">${fmt(l.h)} sa</span><button data-del="${l.i}" aria-label="Kaydı sil: ${esc(l.d)}">✕</button>`;
+    ul.appendChild(li);
+  });
+  if(!S.log.length)ul.innerHTML='<li class="mono" style="color:var(--dim)">Henüz kayıt yok. İlk çalışma saatini ekle.</li>';
+  const ch=$('#chart');ch.innerHTML='';
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(keyOf(d))}
+  const vals=days.map(k=>Math.round(S.log.filter(l=>l.d===k).reduce((s,l)=>s+l.h,0)*100)/100);
+  const mx=Math.max(2,...vals);
+  vals.forEach((v,i)=>{const b=document.createElement('div');b.className='b';b.style.height=(v/mx*100)+'%';b.title=days[i].split('-').reverse().join('.')+': '+fmt(v)+' sa';
+    b.innerHTML=(v?`<em>${fmt(v)}</em>`:'')+`<span>${days[i].slice(8)}</span>`;ch.appendChild(b)});
+}
+
+document.addEventListener('click',e=>{
+  const cb=e.target.closest('.cb');
+  if(cb){const k=cb.dataset.id;const n=(stOf(k)+1)%3;if(n===0)delete S.st[k];else S.st[k]=n;if(!S.start&&n>0)S.start=today();save();setStart();render(k);return}
+  const nb=e.target.closest('[data-note]');
+  if(nb){const k=nb.dataset.note;const tr=nb.closest('tr');const nx=tr.nextElementSibling;
+    if(nx&&nx.classList.contains('noteRow')){nx.remove();openNotes.delete(k)}else{openNotes.add(k);addNote(tr,k);tr.nextElementSibling.querySelector('textarea').focus()}return}
+  const del=e.target.closest('[data-del]');
+  if(del){S.log.splice(+del.dataset.del,1);save();render();return}
+  const f=e.target.closest('[data-f]');
+  if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('act',b===f));render()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('ph'))return;if(filter==='all'){if(d.open)openState.add(d.dataset.p);else openState.delete(d.dataset.p)}syncExpand()},true);
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.nt){if(t.value.trim())S.notes[t.dataset.nt]=t.value;else delete S.notes[t.dataset.nt];save();const b=document.querySelector(`[data-note="${t.dataset.nt}"]`);if(b)b.classList.toggle('has',!!t.value.trim())}
+  if(t.id==='who'){S.who=t.value;save()}
+});
+const logMsg=m=>{$('#logMsg').textContent=m};
+$('#logForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=$('#ld').value, h=parseFloat($('#lh').value);
+  if(!DATE.test(d)){logMsg('Geçerli bir tarih seç.');return}
+  if(d>today()){logMsg('Gelecek bir tarihe kayıt girilemez.');return}
+  if(!(h>0&&h<=16)){logMsg('Saat 0,25 ile 16 arasında olmalı.');return}
+  const hh=Math.round(h*100)/100;
+  S.log.push({d,h:hh,t:$('#lt').value.trim().slice(0,200)});
+  if(!S.start||d<S.start)S.start=d;
+  save();$('#lh').value='';$('#lt').value='';logMsg('Kaydedildi: '+fmt(hh)+' sa');setStart();render();
+});
+$('#expand').onclick=()=>{const ds=[...document.querySelectorAll('details.ph')];const allOpen=ds.every(d=>d.open);ds.forEach(d=>d.open=!allOpen)};
+const bkMsg=m=>{$('#bkMsg').textContent=m};
+$('#exp').onclick=()=>{
+  const txt=JSON.stringify(S);const t=$('#bkt');$('#bk').hidden=false;t.value=txt;t.select();
+  const fail=()=>bkMsg('Otomatik kopyalanamadı: kutudaki metni seçip Ctrl+C ile kopyala.');
+  try{navigator.clipboard.writeText(txt).then(()=>bkMsg('Yedek panoya kopyalandı. Bir yere yapıştırıp sakla.'),fail)}catch(e){fail()}
+};
+$('#imp').onclick=()=>{$('#bk').hidden=false;$('#bkt').value='';$('#bkt').focus();bkMsg('Yedek metnini yapıştır, sonra Uygula.')};
+$('#bkClose').onclick=()=>{$('#bk').hidden=true};
+$('#bkApply').onclick=()=>{
+  let s;try{s=JSON.parse($('#bkt').value)}catch(x){s=null}
+  if(!s||typeof s!=='object'||!s.st){bkMsg('Geçersiz yedek verisi.');return}
+  S=clean(s);save();$('#bk').hidden=true;init();
+};
+let rstT=null;
+$('#rst').onclick=()=>{
+  const b=$('#rst');
+  if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='Emin misin? Tekrar bas';clearTimeout(rstT);rstT=setTimeout(()=>{b.classList.remove('warn');b.textContent='Sıfırla'},4000);return}
+  clearTimeout(rstT);b.classList.remove('warn');b.textContent='Sıfırla';S=blank();save();init();
+};
+window.addEventListener('storage',e=>{if(e.key===KEY){S=load();init()}});
+function setStart(){$('#start').textContent=S.start?S.start.split('-').reverse().join('.'):'—'}
+function init(){$('#who').value=S.who||'';$('#ld').value=today();$('#ld').max=today();setStart();openState.clear();openState.add(String(firstActive()));render()}
+init();
+})();
+</script>

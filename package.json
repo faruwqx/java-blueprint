@@ -1,0 +1,17 @@
+{
+  "name": "java-blueprint",
+  "version": "1.1.0",
+  "description": "Java Ustalık Planı",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/fetch-fonts.js && node scripts/build.js && node scripts/icon.js",
+    "start": "npm run build && electron .",
+    "package": "npm run build && electron-packager . \"Java Blueprint\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=build/icon.ico --ignore=^/src --ignore=^/scripts --ignore=^/dist --app-version=1.1.0 --win32metadata.ProductName=\"Java Ustalik Plani\" --win32metadata.FileDescription=\"Java Ustalik Plani\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^45.4.1"
+  },
+  "license": "MIT"
+}

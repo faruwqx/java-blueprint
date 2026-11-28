@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build/
+fonts/
+index.html
+*.log
